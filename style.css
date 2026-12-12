@@ -461,3 +461,20 @@ h1 i, h2 i {
         height: 45px;
     }
 }
+
+/* FMG HEADER LOGO FIX */
+    .header .logo img {
+        width: 180px;
+        max-width: 180px;
+        height: 50px;
+        object-fit: contain;
+        display: block;
+}
+
+@media (max-width: 768px) {
+    .header .logo img {
+        width: 140px;
+        max-width: 140px;
+        height: 42px;
+    }
+}
