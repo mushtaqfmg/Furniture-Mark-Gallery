@@ -49,6 +49,17 @@ img {
     font-size: 20px;
     font-weight: 600;
     letter-spacing: 2px;
+    flex-shrink: 0;
+}
+
+/* FMG LOGO SIZE FIX */
+
+.header .logo img {
+    display: block;
+    width: 150px;
+    max-width: 150px;
+    height: 50px;
+    object-fit: contain;
 }
 
 .logo span {
@@ -352,14 +363,17 @@ h1 i, h2 i {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 768px) {     .logo img {
-        width: 170px;
-        max-height: 55px;
-    }
+@media (max-width: 768px) {
 
     .header {
         height: 75px;
         padding: 0 6%;
+    }
+
+    .header .logo img {
+        width: 120px;
+        max-width: 120px;
+        height: 42px;
     }
 
     .logo {
@@ -446,35 +460,5 @@ h1 i, h2 i {
         flex-direction: column;
         text-align: center;
         line-height: 1.8;
-    }
-}
-    .logo img {
-        display: block;
-        width: 180px;
-        height: 55px;
-        object-fit: contain;
-}
-
-@media (max-width: 768px) {
-    .logo img {
-        width: 140px;
-        height: 45px;
-    }
-}
-
-/* FMG HEADER LOGO FIX */
-    .header .logo img {
-        width: 180px;
-        max-width: 180px;
-        height: 50px;
-        object-fit: contain;
-        display: block;
-}
-
-@media (max-width: 768px) {
-    .header .logo img {
-        width: 140px;
-        max-width: 140px;
-        height: 42px;
     }
 }
