@@ -352,7 +352,10 @@ h1 i, h2 i {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 768px) {
+@media (max-width: 768px) {     .logo img {
+        width: 170px;
+        max-height: 55px;
+    }
 
     .header {
         height: 75px;
