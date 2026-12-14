@@ -462,3 +462,54 @@ h1 i, h2 i {
         line-height: 1.8;
     }
 }
+
+/* WHY CHOOSE FMG */
+
+.why-fmg-description {
+    max-width: 650px;
+    line-height: 1.9;
+    margin: 25px 0 45px;
+    color: #75675e;
+}
+
+.why-fmg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.why-fmg-card {
+    padding: 35px;
+    border: 1px solid rgba(48, 37, 31, 0.15);
+    transition: 0.3s ease;
+}
+
+.why-fmg-card:hover {
+    background: #eee6da;
+    transform: translateY(-5px);
+}
+
+.why-fmg-card span {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a18a73;
+}
+
+.why-fmg-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin: 20px 0 10px;
+    color: #30251f;
+}
+
+.why-fmg-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #75675e;
+}
+
+@media (max-width: 600px) {
+    .why-fmg-grid {
+        grid-template-columns: 1fr;
+    }
+}
