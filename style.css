@@ -480,12 +480,13 @@ h1 i, h2 i {
 
 .why-fmg-card {
     padding: 35px;
-    border: 1px solid rgba(48, 37, 31, 0.15);
+    background: #e9dccb;
+    border: 1px solid #d5c3ad;
     transition: 0.3s ease;
 }
 
 .why-fmg-card:hover {
-    background: #eee6da;
+    background: #dfcbb5;
     transform: translateY(-5px);
 }
 
