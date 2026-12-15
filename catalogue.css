@@ -200,7 +200,9 @@ a {
 }
 
 .chairs-image {
-    background-image: url('https://images.unsplash.com/photo-1505843490701-5be5d0b7d5c1?w=900');
+    background-image: url('https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=900');
+    background-size: cover;
+    background-position: center;
 }
 
 .sofas-image {
