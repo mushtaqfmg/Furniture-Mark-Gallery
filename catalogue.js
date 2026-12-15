@@ -5,8 +5,6 @@
 ===================================== */
 
 // PRODUCT DATABASE
-// We will add your actual products here.
-
 
 const products = [
     {
@@ -15,18 +13,25 @@ const products = [
         category: "chairs",
         description: "Black ergonomic office chair.",
         price: null,
+
         image: "JmnqfOR8cxs76YWzJYOxkTwk81KGumg9Dg7ozilz4BO-9X7enst2no2PCFd7hCGixfh4ZCmKvtC64pQNNOJMyIGZBtnO0bXH0gDNUrcpmHWNNVS7PZwkzDFpZfnXiMyy9qMMdfMndOMYtljYKG7yY4qMFMuleJtxyBdX-nkUZEIFPQ8-kVjaPXmYGVUPpBO1.jpeg",
+
         images: [
             "JmnqfOR8cxs76YWzJYOxkTwk81KGumg9Dg7ozilz4BO-9X7enst2no2PCFd7hCGixfh4ZCmKvtC64pQNNOJMyIGZBtnO0bXH0gDNUrcpmHWNNVS7PZwkzDFpZfnXiMyy9qMMdfMndOMYtljYKG7yY4qMFMuleJtxyBdX-nkUZEIFPQ8-kVjaPXmYGVUPpBO1.jpeg",
+
             "Qw3t-OCqZUUYrKlnUqCX5WFSBI_NxD652dMOK5EWlxfGaOp3PE5lmsKl2KVw_pR58InA_43Na_3TazFSqc4j7psEKXr52KBF7AbiwbFVMzw2pOzW1o-z921JPmpTxaDiuq5x8j1qSleAnyUksJGiZJsKxhXlmgiM18RReyJLnK9MRZw2HNxNMcrQfUGHE2R6.jpeg"
         ]
     }
 ];
 
+
 // SHOPPING CART
+
 let cart = [];
 
+
 // CATEGORY CONNECTIONS
+
 const categoryContainers = {
     tables: "tables-products",
     chairs: "chairs-products",
@@ -35,11 +40,14 @@ const categoryContainers = {
     home: "home-products"
 };
 
+
 // DISPLAY PRODUCTS
+
 function displayProducts() {
 
     Object.values(categoryContainers).forEach(id => {
         const container = document.getElementById(id);
+
         if (container) {
             container.innerHTML =
                 '<p class="empty-message">Our collection is being updated. Check back soon!</p>';
@@ -57,10 +65,54 @@ function displayProducts() {
         const card = document.createElement("div");
         card.className = "product-card";
 
+        // MAIN IMAGE
+
         const image = document.createElement("img");
         image.src = product.image;
         image.alt = product.name;
+        image.className = "product-main-image";
         image.loading = "lazy";
+
+        card.appendChild(image);
+
+        // IMAGE THUMBNAILS
+
+        if (product.images && product.images.length > 1) {
+
+            const gallery = document.createElement("div");
+            gallery.className = "product-thumbnails";
+
+            product.images.forEach((imageSrc, index) => {
+
+                const thumbnail = document.createElement("img");
+
+                thumbnail.src = imageSrc;
+                thumbnail.alt = product.name + " view " + (index + 1);
+                thumbnail.className = "product-thumbnail";
+                thumbnail.loading = "lazy";
+
+                if (index === 0) {
+                    thumbnail.classList.add("active");
+                }
+
+                thumbnail.addEventListener("click", () => {
+
+                    image.src = imageSrc;
+
+                    gallery.querySelectorAll("img").forEach(img => {
+                        img.classList.remove("active");
+                    });
+
+                    thumbnail.classList.add("active");
+                });
+
+                gallery.appendChild(thumbnail);
+            });
+
+            card.appendChild(gallery);
+        }
+
+        // PRODUCT INFORMATION
 
         const info = document.createElement("div");
         info.className = "product-info";
@@ -73,9 +125,12 @@ function displayProducts() {
 
         const price = document.createElement("div");
         price.className = "product-price";
+
         price.textContent = product.price === null
-            ? "Price to be updated"
+            ? "Price on request"
             : "₹" + product.price.toLocaleString("en-IN");
+
+        // ADD TO CART BUTTON
 
         const button = document.createElement("button");
         button.className = "add-cart";
@@ -86,12 +141,16 @@ function displayProducts() {
         });
 
         info.append(name, description, price, button);
-        card.append(image, info);
+
+        card.appendChild(info);
+
         container.appendChild(card);
     });
 }
 
+
 // ADD PRODUCT TO CART
+
 function addToCart(productId) {
 
     const product = products.find(item => item.id === productId);
@@ -114,7 +173,9 @@ function addToCart(productId) {
     alert(product.name + " added to your cart!");
 }
 
+
 // CHANGE PRODUCT QUANTITY
+
 function changeQuantity(productId, amount) {
 
     const item = cart.find(item => item.id === productId);
@@ -130,7 +191,9 @@ function changeQuantity(productId, amount) {
     updateCart();
 }
 
+
 // REMOVE PRODUCT
+
 function removeFromCart(productId) {
 
     cart = cart.filter(item => item.id !== productId);
@@ -138,11 +201,15 @@ function removeFromCart(productId) {
     updateCart();
 }
 
+
 // UPDATE CART DISPLAY
+
 function updateCart() {
 
     const cartItems = document.getElementById("cart-items");
     const cartCount = document.getElementById("cart-count");
+
+    if (!cartItems || !cartCount) return;
 
     const totalItems = cart.reduce(
         (total, item) => total + item.quantity, 0
@@ -170,18 +237,21 @@ function updateCart() {
 
         const minus = document.createElement("button");
         minus.textContent = " − ";
+
         minus.addEventListener("click", () => {
             changeQuantity(item.id, -1);
         });
 
         const plus = document.createElement("button");
         plus.textContent = " + ";
+
         plus.addEventListener("click", () => {
             changeQuantity(item.id, 1);
         });
 
         const remove = document.createElement("button");
         remove.textContent = "Remove";
+
         remove.addEventListener("click", () => {
             removeFromCart(item.id);
         });
@@ -224,9 +294,14 @@ function updateCart() {
     cartItems.appendChild(totalDisplay);
 }
 
+
 // ENQUIRY CHECKOUT
-document.getElementById("checkout-button")
-    .addEventListener("click", () => {
+
+const checkoutButton = document.getElementById("checkout-button");
+
+if (checkoutButton) {
+
+    checkoutButton.addEventListener("click", () => {
 
         if (cart.length === 0) {
             alert("Please add products to your cart first!");
@@ -238,7 +313,10 @@ document.getElementById("checkout-button")
             "The customer enquiry form will be connected next."
         );
     });
+}
+
 
 // INITIALISE CATALOGUE
+
 displayProducts();
 updateCart();
