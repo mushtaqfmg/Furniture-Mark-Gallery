@@ -514,3 +514,63 @@ h1 i, h2 i {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   FMG ANNOUNCEMENT BAR
+===================================== */
+
+.announcement-bar {
+    width: 100%;
+    height: 38px;
+    background-color: #30231e;
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    position: relative;
+    z-index: 5;
+}
+
+.announcement-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    flex-shrink: 0;
+    animation: announcement-scroll 30s linear infinite;
+}
+
+.announcement-track span {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 0 45px;
+}
+
+@keyframes announcement-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .announcement-bar {
+        height: 34px;
+    }
+
+    .announcement-track span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        padding: 0 25px;
+    }
+
+}
