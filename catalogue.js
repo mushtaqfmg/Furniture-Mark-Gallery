@@ -7,8 +7,20 @@
 // PRODUCT DATABASE
 // We will add your actual products here.
 
+
 const products = [
-    // Products will be added here.
+    {
+        id: 1,
+        name: "Steelcase Lets B Chair",
+        category: "chairs",
+        description: "Black ergonomic office chair.",
+        price: null,
+        image: "JmnqfOR8cxs76YWzJYOxkTwk81KGumg9Dg7ozilz4BO-9X7enst2no2PCFd7hCGixfh4ZCmKvtC64pQNNOJMyIGZBtnO0bXH0gDNUrcpmHWNNVS7PZwkzDFpZfnXiMyy9qMMdfMndOMYtljYKG7yY4qMFMuleJtxyBdX-nkUZEIFPQ8-kVjaPXmYGVUPpBO1.jpeg",
+        images: [
+            "JmnqfOR8cxs76YWzJYOxkTwk81KGumg9Dg7ozilz4BO-9X7enst2no2PCFd7hCGixfh4ZCmKvtC64pQNNOJMyIGZBtnO0bXH0gDNUrcpmHWNNVS7PZwkzDFpZfnXiMyy9qMMdfMndOMYtljYKG7yY4qMFMuleJtxyBdX-nkUZEIFPQ8-kVjaPXmYGVUPpBO1.jpeg",
+            "Qw3t-OCqZUUYrKlnUqCX5WFSBI_NxD652dMOK5EWlxfGaOp3PE5lmsKl2KVw_pR58InA_43Na_3TazFSqc4j7psEKXr52KBF7AbiwbFVMzw2pOzW1o-z921JPmpTxaDiuq5x8j1qSleAnyUksJGiZJsKxhXlmgiM18RReyJLnK9MRZw2HNxNMcrQfUGHE2R6.jpeg"
+        ]
+    }
 ];
 
 // SHOPPING CART
