@@ -1,0 +1,232 @@
+
+/* =====================================
+   FURNITURE MARK GALLERY
+   CATALOGUE JAVASCRIPT
+===================================== */
+
+// PRODUCT DATABASE
+// We will add your actual products here.
+
+const products = [
+    // Products will be added here.
+];
+
+// SHOPPING CART
+let cart = [];
+
+// CATEGORY CONNECTIONS
+const categoryContainers = {
+    tables: "tables-products",
+    chairs: "chairs-products",
+    sofas: "sofas-products",
+    storage: "storage-products",
+    home: "home-products"
+};
+
+// DISPLAY PRODUCTS
+function displayProducts() {
+
+    Object.values(categoryContainers).forEach(id => {
+        const container = document.getElementById(id);
+        if (container) {
+            container.innerHTML =
+                '<p class="empty-message">Our collection is being updated. Check back soon!</p>';
+        }
+    });
+
+    products.forEach(product => {
+
+        const container = document.getElementById(
+            categoryContainers[product.category]
+        );
+
+        if (!container) return;
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+        image.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const price = document.createElement("div");
+        price.className = "product-price";
+        price.textContent = product.price === null
+            ? "Price to be updated"
+            : "₹" + product.price.toLocaleString("en-IN");
+
+        const button = document.createElement("button");
+        button.className = "add-cart";
+        button.textContent = "ADD TO CART";
+
+        button.addEventListener("click", () => {
+            addToCart(product.id);
+        });
+
+        info.append(name, description, price, button);
+        card.append(image, info);
+        container.appendChild(card);
+    });
+}
+
+// ADD PRODUCT TO CART
+function addToCart(productId) {
+
+    const product = products.find(item => item.id === productId);
+
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(product.name + " added to your cart!");
+}
+
+// CHANGE PRODUCT QUANTITY
+function changeQuantity(productId, amount) {
+
+    const item = cart.find(item => item.id === productId);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+    }
+
+    updateCart();
+}
+
+// REMOVE PRODUCT
+function removeFromCart(productId) {
+
+    cart = cart.filter(item => item.id !== productId);
+
+    updateCart();
+}
+
+// UPDATE CART DISPLAY
+function updateCart() {
+
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+
+    const totalItems = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+    cartCount.textContent = totalItems;
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is currently empty.";
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const quantity = document.createElement("span");
+        quantity.textContent = " Quantity: " + item.quantity;
+
+        const minus = document.createElement("button");
+        minus.textContent = " − ";
+        minus.addEventListener("click", () => {
+            changeQuantity(item.id, -1);
+        });
+
+        const plus = document.createElement("button");
+        plus.textContent = " + ";
+        plus.addEventListener("click", () => {
+            changeQuantity(item.id, 1);
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+            removeFromCart(item.id);
+        });
+
+        const itemTotal = document.createElement("p");
+
+        itemTotal.textContent = item.price === null
+            ? "Price to be confirmed"
+            : "₹" + (item.price * item.quantity)
+                .toLocaleString("en-IN");
+
+        row.append(
+            name,
+            document.createElement("br"),
+            quantity,
+            minus,
+            plus,
+            remove,
+            itemTotal
+        );
+
+        cartItems.appendChild(row);
+    });
+
+    const hasUnknownPrice = cart.some(item => item.price === null);
+
+    const total = cart.reduce((sum, item) => {
+        return sum + (item.price === null
+            ? 0
+            : item.price * item.quantity);
+    }, 0);
+
+    const totalDisplay = document.createElement("h3");
+
+    totalDisplay.textContent = hasUnknownPrice
+        ? "Estimated total: ₹" + total.toLocaleString("en-IN") +
+          " + products awaiting prices"
+        : "Total: ₹" + total.toLocaleString("en-IN");
+
+    cartItems.appendChild(totalDisplay);
+}
+
+// ENQUIRY CHECKOUT
+document.getElementById("checkout-button")
+    .addEventListener("click", () => {
+
+        if (cart.length === 0) {
+            alert("Please add products to your cart first!");
+            return;
+        }
+
+        alert(
+            "Your cart is ready! " +
+            "The customer enquiry form will be connected next."
+        );
+    });
+
+// INITIALISE CATALOGUE
+displayProducts();
+updateCart();
