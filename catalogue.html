@@ -1,131 +1,195 @@
 
+<!DOCTYPE html>
+<html lang="en">
 
-\<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Catalogue | Furniture Mark Gallery</title>
 
-```
-<title>Shop Catalogue | Furniture Mark Gallery</title>
-<meta name="description" content="Explore office and home furniture at Furniture Mark Gallery.">
+    <meta name="description" content="Explore office and home furniture at Furniture Mark Gallery.">
 
-<link rel="icon" type="image/png" href="fmg-favicon.png">
-<link rel="stylesheet" href="catalogue.css">
+    <link rel="icon" type="image/png" href="fmg-favicon.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-```
+    <link rel="stylesheet" href="catalogue.css">
 
-\</head>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
 
-\<body>
+<body>
 
-```
-<!-- ANNOUNCEMENT BAR -->
-<div class="announcement">
-    <div class="announcement-track">
-        <span>WELCOME TO FURNITURE MARK GALLERY</span>
-        <span>✦</span>
-        <span>EXPLORE OUR FURNITURE COLLECTION</span>
-        <span>✦</span>
-        <span>QUALITY FURNITURE FOR EVERY SPACE</span>
-        <span>✦</span>
-        <span>WELCOME TO FURNITURE MARK GALLERY</span>
-        <span>✦</span>
-    </div>
-</div>
+    <!-- MOVING ANNOUNCEMENT BAR -->
 
-<!-- HEADER -->
-<header class="catalogue-header">
+    <div class="announcement">
+        <div class="announcement-track">
 
-    <a href="index.html" class="logo">
-        FURNITURE MARK GALLERY
-        <span>TIMELESS FURNITURE. ELEGANT SPACES.</span>
-    </a>
+            <span>WELCOME TO FURNITURE MARK GALLERY</span>
+            <span>✦</span>
+            <span>EXPLORE OUR FURNITURE COLLECTION</span>
+            <span>✦</span>
+            <span>QUALITY FURNITURE FOR EVERY SPACE</span>
+            <span>✦</span>
+            <span>WELCOME TO FURNITURE MARK GALLERY</span>
+            <span>✦</span>
 
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="#categories">SHOP</a>
-        <a href="index.html#contact">CONTACT</a>
-    </nav>
-
-    <a href="#cart" class="cart-link">
-        CART (<span id="cart-count">0</span>)
-    </a>
-
-</header>
-
-<!-- INTRODUCTION -->
-<section class="catalogue-intro">
-    <p>DISCOVER OUR COLLECTION</p>
-    <h1>Shop Furniture</h1>
-    <p>Thoughtfully selected furniture for work and living.</p>
-</section>
-
-<!-- CATEGORY SELECTION -->
-<section class="categories" id="categories">
-
-    <div class="section-heading">
-        <p>EXPLORE BY CATEGORY</p>
-        <h2>Our Collections</h2>
+        </div>
     </div>
 
-    <div class="category-grid">
 
-        <a href="tables.html" class="category-card">
-            <div class="category-image tables-image"></div>
-            <h3>Tables</h3>
-            <span>Explore Collection →</span>
+    <!-- HEADER -->
+
+    <header class="catalogue-header">
+
+        <a href="index.html" class="logo">
+            FURNITURE MARK GALLERY
+            <span>TIMELESS FURNITURE. ELEGANT SPACES.</span>
         </a>
 
-        <a href="office-chairs.html" class="category-card">
-            <div class="category-image chairs-image"></div>
-            <h3>Office Chairs</h3>
-            <span>Explore Collection →</span>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="#categories">SHOP</a>
+            <a href="index.html#contact">CONTACT</a>
+        </nav>
+
+        <a href="#cart" class="cart-link">
+            CART (<span id="cart-count">0</span>)
         </a>
 
-        <a href="sofas.html" class="category-card">
-            <div class="category-image sofas-image"></div>
-            <h3>Sofas</h3>
-            <span>Explore Collection →</span>
-        </a>
+    </header>
 
-        <a href="storage.html" class="category-card">
-            <div class="category-image storage-image"></div>
-            <h3>Storage & Cabinets</h3>
-            <span>Explore Collection →</span>
-        </a>
 
-        <a href="home-furniture.html" class="category-card">
-            <div class="category-image home-image"></div>
-            <h3>Home Furniture</h3>
-            <span>Explore Collection →</span>
-        </a>
+    <!-- INTRODUCTION -->
 
-    </div>
+    <section class="catalogue-intro">
 
-</section>
+        <p>DISCOVER OUR COLLECTION</p>
 
-<!-- CART -->
-<section class="cart-section" id="cart">
-    <h2>Your Shopping Cart</h2>
+        <h1>Shop Furniture</h1>
 
-    <div id="cart-items">
-        Your Shopping Cart is currently empty.
-    </div>
+        <p>Thoughtfully selected furniture for work and living.</p>
 
-    <button id="checkout-button" type="button">
-        PROCEED TO ENQUIRY
-    </button>
-</section>
+    </section>
 
-<!-- FOOTER -->
-<footer>
-    <h2>FURNITURE MARK GALLERY</h2>
-    <p>Timeless Furniture. Elegant Spaces.</p>
-    <a href="index.html">Back to Home</a>
-</footer>
 
-<script src="catalogue.js"></script>
-```
+    <!-- CATEGORY SELECTION -->
 
-\</body>
-\</html>
+    <section class="categories" id="categories">
+
+        <div class="section-heading">
+
+            <p>EXPLORE BY CATEGORY</p>
+
+            <h2>Our Collections</h2>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <!-- TABLES -->
+
+            <a href="tables.html" class="category-card">
+
+                <div class="category-image tables-image"></div>
+
+                <h3>Tables</h3>
+
+                <span>Explore Collection →</span>
+
+            </a>
+
+
+            <!-- OFFICE CHAIRS -->
+
+            <a href="office-chairs.html" class="category-card">
+
+                <div class="category-image chairs-image"></div>
+
+                <h3>Office Chairs</h3>
+
+                <span>Explore Collection →</span>
+
+            </a>
+
+
+            <!-- SOFAS -->
+
+            <a href="sofas.html" class="category-card">
+
+                <div class="category-image sofas-image"></div>
+
+                <h3>Sofas</h3>
+
+                <span>Explore Collection →</span>
+
+            </a>
+
+
+            <!-- STORAGE -->
+
+            <a href="storage.html" class="category-card">
+
+                <div class="category-image storage-image"></div>
+
+                <h3>Storage & Cabinets</h3>
+
+                <span>Explore Collection →</span>
+
+            </a>
+
+
+            <!-- HOME FURNITURE -->
+
+            <a href="home-furniture.html" class="category-card">
+
+                <div class="category-image home-image"></div>
+
+                <h3>Home Furniture</h3>
+
+                <span>Explore Collection →</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING CART -->
+
+    <section class="cart-section" id="cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items">
+            Your Shopping Cart is currently empty.
+        </div>
+
+        <button id="checkout-button" type="button">
+            PROCEED TO ENQUIRY
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>FURNITURE MARK GALLERY</h2>
+
+        <p>Timeless Furniture. Elegant Spaces.</p>
+
+        <a href="index.html">Back to Home</a>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="catalogue.js"></script>
+
+</body>
+
+</html>
