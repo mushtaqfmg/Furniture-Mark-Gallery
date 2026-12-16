@@ -50,6 +50,27 @@ const products = [
             "WhatsApp Image 2026-12-16 at 6.45.29 PM.jpeg",
             "WhatsApp Image 2026-12-16 at 6.37.45 .jpeg"
         ]
+    },
+
+
+    // PRODUCT 3 - BRISTOL ELECTRIC HEIGHT ADJUSTABLE TABLE
+
+    {
+        id: 3,
+        name: "Bristol Electric Height Adjustable Table",
+        category: "tables",
+
+        description: "Modern 4 × 2 ft electric sit-stand workstation featuring a white rounded-edge tabletop, sturdy dark metal frame and convenient button-controlled height adjustment.",
+
+        price: null,
+
+        image: "WhatsApp Image 2026-12-16 at 6.38.17 PM.jpeg",
+
+        images: [
+            "WhatsApp Image 2026-12-16 at 6.38.17 PM.jpeg",
+            "WhatsApp Image 2026-12-16 at 6.38.18 PM.jpeg",
+            "WhatsApp Image 2026-12-16 at 6.38.19 PM.jpeg"
+        ]
     }
 
 ];
