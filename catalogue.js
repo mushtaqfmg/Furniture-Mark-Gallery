@@ -42,11 +42,11 @@ const products = [
 
         price: null,
 
-        image: "WhatsApp Image 2026-12-16 at 6.37.45 .jpeg",
+        image: "WhatsApp Image 2026-12-16 at 6.45.19 PM .jpeg",
 
         images: [
 
-            "WhatsApp Image 2026-12-16 at 6.37.45 .jpeg",
+            "WhatsApp Image 2026-12-16 at 6.45.19 PM.jpeg"
 
             "WhatsApp Image 2026-12-16 at 6.37.45 PM.jpeg",
 
@@ -54,8 +54,8 @@ const products = [
 
             "WhatsApp Image 2026-12-16 at 6.45.29 PM.jpeg",
 
-            "WhatsApp Image 2026-12-16 at 6.45.19 PM.jpeg"
-
+            "WhatsApp Image 2026-12-16 at 6.37.45 .jpeg"
+ 
         ]
     }
 
