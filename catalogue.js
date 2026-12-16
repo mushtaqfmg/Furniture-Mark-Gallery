@@ -30,32 +30,25 @@ const products = [
     },
 
 
-    // PRODUCT 2 - FEATHERLITE TABLE
+    // PRODUCT 2 - FEATHERLITE HEIGHT ADJUSTABLE TABLE
 
     {
         id: 2,
         name: "Featherlite Height Adjustable Table",
         category: "tables",
 
-        description:
-            "Premium 5 × 2.5 ft height-adjustable workstation featuring a light wood-finish tabletop, sturdy black metal frame and digital control panel.",
+        description: "Premium 5 × 2.5 ft height-adjustable workstation featuring a light wood-finish tabletop, sturdy black metal frame and digital control panel.",
 
         price: null,
 
-        image: "WhatsApp Image 2026-12-16 at 6.45.19 PM .jpeg",
+        image: "WhatsApp Image 2026-12-16 at 6.45.19 PM.jpeg",
 
         images: [
-
-            "WhatsApp Image 2026-12-16 at 6.45.19 PM.jpeg"
-
+            "WhatsApp Image 2026-12-16 at 6.45.19 PM.jpeg",
             "WhatsApp Image 2026-12-16 at 6.37.45 PM.jpeg",
-
             "WhatsApp Image 2026-12-16 at 6.45.41 PM.jpeg",
-
             "WhatsApp Image 2026-12-16 at 6.45.29 PM.jpeg",
-
             "WhatsApp Image 2026-12-16 at 6.37.45 .jpeg"
- 
         ]
     }
 
@@ -88,6 +81,8 @@ const categoryContainers = {
 
 function displayProducts() {
 
+    // CLEAR CATEGORY CONTAINERS
+
     Object.values(categoryContainers).forEach(id => {
 
         const container = document.getElementById(id);
@@ -99,6 +94,8 @@ function displayProducts() {
 
     });
 
+
+    // DISPLAY EACH PRODUCT
 
     products.forEach(product => {
 
@@ -165,9 +162,11 @@ function displayProducts() {
 
                 });
 
+
                 gallery.appendChild(thumbnail);
 
             });
+
 
             card.appendChild(gallery);
 
