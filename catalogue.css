@@ -196,7 +196,9 @@ a {
 }
 
 .tables-image {
-    background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900');
+    background-image: url('images/tables.jpg');
+    background-size: cover;
+    background-position: center;
 }
 
 .chairs-image {
