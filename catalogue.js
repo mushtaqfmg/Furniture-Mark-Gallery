@@ -97,10 +97,25 @@ const categoryContainers = {
 
 
 // =====================================
-// DISPLAY PRODUCTS
+// CATEGORY PAGE LINKS
+// =====================================
+
+const categoryLinks = {
+    tables: "tables.html",
+    chairs: "office-chairs.html",
+    sofas: "sofas.html",
+    storage: "storage.html",
+    home: "home-furniture.html"
+};
+
+
+// =====================================
+// DISPLAY PRODUCTS ON CATEGORY PAGES
 // =====================================
 
 function displayProducts() {
+
+    const categoryCounts = {};
 
     // CLEAR CATEGORY CONTAINERS
 
@@ -109,8 +124,7 @@ function displayProducts() {
         const container = document.getElementById(id);
 
         if (container) {
-            container.innerHTML =
-                '<p class="empty-message">Our collection is being updated. Check back soon!</p>';
+            container.innerHTML = "";
         }
 
     });
@@ -120,16 +134,25 @@ function displayProducts() {
 
     products.forEach(product => {
 
-        const container = document.getElementById(
-            categoryContainers[product.category]
-        );
+        const containerId =
+            categoryContainers[product.category];
+
+        if (!containerId) return;
+
+        const container =
+            document.getElementById(containerId);
 
         if (!container) return;
+
+
+        categoryCounts[product.category] =
+            (categoryCounts[product.category] || 0) + 1;
 
 
         // PRODUCT CARD
 
         const card = document.createElement("div");
+
         card.className = "product-card";
 
 
@@ -248,6 +271,24 @@ function displayProducts() {
 
     });
 
+
+    // SHOW EMPTY MESSAGE ONLY WHEN THERE ARE NO PRODUCTS
+
+    Object.entries(categoryContainers).forEach(([category, id]) => {
+
+        const container = document.getElementById(id);
+
+        if (!container) return;
+
+        if (!categoryCounts[category]) {
+
+            container.innerHTML =
+                '<p class="empty-message">Our collection is being updated. Check back soon!</p>';
+
+        }
+
+    });
+
 }
 
 
@@ -341,20 +382,26 @@ function removeFromCart(productId) {
 
 function updateCart() {
 
-    const cartItems = document.getElementById("cart-items");
+    const cartItems =
+        document.getElementById("cart-items");
 
-    const cartCount = document.getElementById("cart-count");
+    const cartCount =
+        document.getElementById("cart-count");
 
 
-    if (!cartItems || !cartCount) return;
+    if (cartCount) {
+
+        const totalItems = cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        cartCount.textContent = totalItems;
+
+    }
 
 
-    const totalItems = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
-
-    cartCount.textContent = totalItems;
+    if (!cartItems) return;
 
 
     if (cart.length === 0) {
@@ -496,9 +543,8 @@ function updateCart() {
 // ENQUIRY CHECKOUT
 // =====================================
 
-const checkoutButton = document.getElementById(
-    "checkout-button"
-);
+const checkoutButton =
+    document.getElementById("checkout-button");
 
 
 if (checkoutButton) {
@@ -527,9 +573,103 @@ if (checkoutButton) {
 
 
 // =====================================
+// HOMEPAGE FEATURED PRODUCTS
+// =====================================
+
+function displayFeaturedProducts() {
+
+    const container =
+        document.getElementById("featured-products-track");
+
+    if (!container) return;
+
+
+    container.innerHTML = "";
+
+
+    // USE THE SAME PRODUCT DATABASE
+
+    products.slice(0, 4).forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className = "featured-product-card";
+
+
+        // PRODUCT IMAGE
+
+        const image = document.createElement("img");
+
+        image.src = product.image;
+        image.alt = product.name;
+        image.loading = "lazy";
+
+
+        // PRODUCT INFORMATION
+
+        const info = document.createElement("div");
+
+        info.className = "featured-product-info";
+
+
+        const name = document.createElement("h3");
+
+        name.textContent = product.name;
+
+
+        const description = document.createElement("p");
+
+        description.textContent = product.description;
+
+
+        // PRODUCT PRICE
+
+        const price = document.createElement("div");
+
+        price.className = "featured-product-price";
+
+        price.textContent = product.price === null
+            ? "Price on request"
+            : "₹" + product.price.toLocaleString("en-IN");
+
+
+        // VIEW COLLECTION BUTTON
+
+        const link = document.createElement("a");
+
+        link.href =
+            categoryLinks[product.category] || "catalogue.html";
+
+        link.className = "featured-product-button";
+
+        link.textContent = "VIEW COLLECTION";
+
+
+        info.append(
+            name,
+            description,
+            price,
+            link
+        );
+
+        card.append(
+            image,
+            info
+        );
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// =====================================
 // INITIALISE CATALOGUE
 // =====================================
 
 displayProducts();
+
+displayFeaturedProducts();
 
 updateCart();
