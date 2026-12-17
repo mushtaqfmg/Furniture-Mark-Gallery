@@ -195,12 +195,15 @@ a {
     transform: scale(1.015);
 }
 
+/* TABLES IMAGE - FMG */
+
 .tables-image {
-    background-image: url('./images/tables.jpg');
+    background-image: url('./tables.webp');
     background-size: cover;
     background-position: center;
 }
 
+/* CHAIRS IMAGE */
 
 .chairs-image {
     background-image: url('https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=900');
@@ -208,13 +211,19 @@ a {
     background-position: center;
 }
 
+/* SOFAS IMAGE */
+
 .sofas-image {
     background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900');
 }
 
+/* STORAGE IMAGE */
+
 .storage-image {
     background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900');
 }
+
+/* HOME DECOR IMAGE */
 
 .home-image {
     background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900');
@@ -379,6 +388,7 @@ footer a {
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 850px) {
+
     .catalogue-header {
         padding: 20px 5%;
     }
@@ -400,6 +410,7 @@ footer a {
 }
 
 @media (max-width: 550px) {
+
     .catalogue-header {
         flex-wrap: wrap;
         justify-content: center;
@@ -506,7 +517,10 @@ footer a {
     background: #30251f;
 }
 
+/* PRODUCT GALLERY - MOBILE */
+
 @media (max-width: 600px) {
+
     .product-main-image {
         height: 280px;
     }
