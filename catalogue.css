@@ -196,7 +196,7 @@ a {
 }
 
 .tables-image {
-    background-image: url('images/tables.jpg');
+    background-image: url('./images/tables.jpg');
     background-size: cover;
     background-position: center;
 }
